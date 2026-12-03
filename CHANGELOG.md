@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.12.1] 2026-12-03
+
+No behaviour change — a real identifier taken out of the examples.
+
+### Fixes
+
+- **A real Slack member id sat in the examples.** The "Sent via <app>" credit that Slack appends to app-posted messages was quoted verbatim — in `message_text`'s docstring, in `tests/test_app_attribution.py`, and in the v1.8.2 entry below — with the id it carried in the workspace where the bug was found. A member id is not a credential, but a workspace's real ids have no place in a public repository. All three now use the placeholder `U0SENTVIA1`; the parser never looked at the id, so the tests prove the same thing they did before.
+
 ## [v1.12.0] 2026-10-09
 
 A thread's candidate lists can become a poll — Loki builds it from the talk and counts the votes.
