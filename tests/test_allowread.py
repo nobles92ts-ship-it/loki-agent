@@ -182,6 +182,31 @@ def test_one_file_cannot_take_every_search_hit(tree):
     assert "docs/sub/notes.txt:1:" in out
 
 
+def test_cut_hits_are_marked_as_not_a_full_count(tree, monkeypatch):
+    # 2026-12-03: asked how many rows of a table had a given type, the model was
+    # shown 8 of a file's 26 matching rows, saw one, and answered "1" — the cut
+    # was silent. Now the hits say where lines and files were left out.
+    (tree["shared"] / "aaa_log.md").write_text("release\n" * 100, encoding="utf-8")
+    out = allowread.search(tree["roots"], ["release"])
+    assert (f"docs/aaa_log.md: … {allowread.MAX_HITS_PER_FILE} of 100 matching "
+            "lines shown, the rest cut — not a full count") in out
+    assert "notes.txt: …" not in out        # its one line was all of it
+    monkeypatch.setattr(allowread, "MAX_SEARCH_HITS", 3)
+    out = allowread.search(tree["roots"], ["release"])
+    assert "… 1 more matching files not shown — not a full count" in out
+
+
+def test_a_column_equal_to_the_value_beats_the_value_elsewhere(tree):
+    # The rows whose Type *is* stealth sat behind rows that only had stealth in
+    # their name; with ties in row order the cap cut the real ones off.
+    rows = "".join(f"[Buffs row {i}] Name=stealth dummy {i} | Type=none\n"
+                   for i in range(1, 21))
+    rows += "[Buffs row 21] Name=shadow step | Type=stealth\n"
+    (tree["shared"] / "buffs.md").write_text(rows, encoding="utf-8")
+    hits = allowread.search(tree["roots"], ["Type stealth"]).splitlines()
+    assert hits[0].endswith("[Buffs row 21] Name=shadow step | Type=stealth")
+
+
 def test_manifest_grants_become_roots(tree):
     manifest = f"## Allowed paths\n- {tree['shared']}\\sub\n"
     assert scope.read_roots(manifest) == [Path(str(tree["work"].resolve())) / "docs"]

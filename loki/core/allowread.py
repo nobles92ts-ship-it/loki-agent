@@ -271,8 +271,11 @@ def _squash(s: str) -> str:
 
 def _scores(line: str, lows: list[str], words: list[list[str]]) -> list[int]:
     """Per keyword: 2 when the line has it as written, 1 when it has all of its
-    words apart ("가입 회비" in "가입 월 회비"), else 0."""
-    low = line.lower()
+    words apart ("가입 회비" in "가입 월 회비"), else 0. ``=`` counts as a space,
+    so "Type stealth" is as written in a spreadsheet row's ``Type=stealth`` —
+    not merely apart, as in a row whose name says stealth and whose Type is
+    something else."""
+    low = line.lower().replace("=", " ")
     return [2 if k in low else 1 if all(w in low for w in ws) else 0
             for k, ws in zip(lows, words)]
 
@@ -321,8 +324,10 @@ def _line_hits(roots: list[Path], kws: list[str]) -> list[str]:
     """Matching lines, most relevant file first: the one whose name carries the
     most keywords, then the one matching the most different keywords, then the
     most lines. Walk order only breaks ties. Within a file, the lines matching
-    the most keywords, most exactly, come first."""
-    lows = [k.lower() for k in kws]
+    the most keywords, most exactly, come first. Where the caps cut matching
+    lines or files, a line says so: a model shown 8 of 26 rows otherwise counts
+    the 8 and answers as if that were all."""
+    lows = [k.lower().replace("=", " ") for k in kws]
     words = [k.split() for k in lows]
     squashed = [s for k in lows if (s := _squash(k))]
     ranked = []
@@ -346,12 +351,23 @@ def _line_hits(roots: list[Path], kws: list[str]) -> list[str]:
             kinds = sum(any(s[j] for s, _, _ in found) for j in range(len(lows)))
             ranked.append((-named, -kinds, -len(found), len(ranked), rp, found))
     hits: list[str] = []
-    for *_, rp, found in sorted(ranked):
+    shown = 0
+    ranked.sort()
+    for n, (*_, rp, found) in enumerate(ranked):
         best = sorted(found, key=lambda f: (-sum(f[0]), f[1]))
-        for _, i, line in best[:MAX_HITS_PER_FILE]:
-            hits.append(f"{_label(rp, roots)}:{i + 1}: {line.strip()[:MAX_HIT_CHARS]}")
-            if len(hits) >= MAX_SEARCH_HITS:
-                return hits
+        take = best[:min(MAX_HITS_PER_FILE, MAX_SEARCH_HITS - shown)]
+        label = _label(rp, roots)
+        for _, i, line in take:
+            hits.append(f"{label}:{i + 1}: {line.strip()[:MAX_HIT_CHARS]}")
+        shown += len(take)
+        if len(take) < len(found):
+            hits.append(f"{label}: … {len(take)} of {len(found)} matching lines "
+                        "shown, the rest cut — not a full count")
+        if shown >= MAX_SEARCH_HITS:
+            if n + 1 < len(ranked):
+                hits.append(f"… {len(ranked) - n - 1} more matching files not shown "
+                            "— not a full count")
+            break
     return hits
 
 
