@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.12.2] 2026-12-03
+
+A sealed search no longer lets a model count rows it was never shown.
+
+### Fixes
+
+- **Asked "how many rows have this value?", a sealed run counted only what the search let through — and said so as fact.** The model never sees a table; it sees the lines Loki's search hands it, at most 8 per file and 40 in all. Asked how many rows of a table had a given type, it was shown 8 of 25 matching rows, found one with that type among them, and answered "1" — the right rows sat further down. Two things let that happen. The cut was silent, so 8 lines looked like the whole file. And ranking could not tell a row whose column *is* the value (`Type=stealth`) from a row that only mentions the word in its name: a keyword like "Type stealth" never matched `Type=stealth` as written, so every such row tied, and ties went in row order. Now a cut says so — `… 8 of 25 matching lines shown, the rest cut — not a full count`, and `… N more matching files not shown` when the 40-hit cap ends the search — and `=` counts as a space when matching, so the rows where the column holds the value come first. The model still sees at most 8 lines of a file: a count that needs more than that is now answered as unknown, not as a wrong number.
+
 ## [v1.12.1] 2026-12-03
 
 No behaviour change — a real identifier taken out of the examples.
