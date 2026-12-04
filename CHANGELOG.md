@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.12.3] 2026-12-04
+
+A sealed search no longer rereads the whole share every time.
+
+### Fixes
+
+- **Each sealed search spent seconds rereading files that had not changed.** A sealed request searches the shared folders up to twice before the model answers, and every search opened, decoded and lowercased every shared file again — on a real install of about 2,900 files and 45 million characters, 6 s a search warm and 15 s right after a start, when every spreadsheet was parsed again. That was close to half of a 31 s reply; the model calls were the rest. Texts are now kept, already lowered, until a file's modification time or size changes, so a changed file is always searched as it is now; a line with none of the keywords' words is skipped with one regex call before scoring; and when requests run sealed the share is read once in the background at start. The same searches return the same hits: 8 of 8 compared identical on that install, at 1.1–1.8 s each. The cache holds at most twice the per-search byte cap and starts over past it.
+
 ## [v1.12.2] 2026-12-03
 
 A sealed search no longer lets a model count rows it was never shown.
