@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 1048 668" width="1048" height="668" role="img" aria-label="Loki on one page. 1, the path one message takes: it passes five stops, messenger, adapter, job line, AI and my PC, with a line a human holds between the adapter and the job line, and the answer walks the same path back. 2, before crossing that line, the adapter sorts the sender into three tiers. The owner can do everything, an org member can read named folders and use allowed commands, and a guest can only read allowlisted folders, with commands and tools blocked. 3, the messenger at the front and the AI at the back can be swapped, and the middle is only one thing.">
+<style>
+.bg{fill:#FAF9F5;stroke:#E3E1D9;stroke-width:1.5}
+.lane{fill:#E3E1D9}
+.bx-code{fill:#141413}
+.bx-llm{fill:#A8482A}
+.bx-t{fill:#F0EEE6;font-family:'Inter','Pretendard',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14.5px;font-weight:700}
+.bx-s{fill:#F0EEE6;font-family:'Inter','Pretendard',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px}
+.lbl{fill:#6C6B68;font-family:'Inter','Pretendard',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;letter-spacing:0}
+.gate{fill:#D97757}
+.gt{fill:#141413;font-family:'Inter','Pretendard',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px}
+.cap{fill:#6C6B68;font-family:'Inter','Pretendard',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px}
+.cap-p{fill:#A8482A}
+.cap-i{fill:#141413;font-weight:700}
+.cap-on{fill:#141413}
+.rule{stroke:#E3E1D9;stroke-width:1}
+</style>
+<rect class="bg" x="-23" y="-23" width="1046" height="666" rx="14"/>
+<text class="cap cap-i" x="4" y="18">① The path one message takes</text>
+  <text class="lbl" x="8" y="46">Outside — anyone can talk</text>
+  <text class="lbl" x="418" y="46">Inside my PC — things really run here</text>
+  <rect class="bx-llm" x="8" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="96" y="94" text-anchor="middle">① Messenger</text>
+  <text class="bx-s" x="96" y="116" text-anchor="middle">you say something</text>
+  <text class="bx-s" x="96" y="134" text-anchor="middle">on Slack · Discord</text>
+  <rect class="bx-llm" x="208" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="296" y="94" text-anchor="middle">② Adapter</text>
+  <text class="bx-s" x="296" y="116" text-anchor="middle">tidies the message,</text>
+  <text class="bx-s" x="296" y="134" text-anchor="middle">checks the badge</text>
+  <rect class="bx-code" x="418" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="506" y="94" text-anchor="middle">③ Job line</text>
+  <text class="bx-s" x="506" y="116" text-anchor="middle">lines work up,</text>
+  <text class="bx-s" x="506" y="134" text-anchor="middle">two at a time</text>
+  <rect class="bx-code" x="618" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="706" y="94" text-anchor="middle">④ AI</text>
+  <text class="bx-s" x="706" y="116" text-anchor="middle">works out what to do</text>
+  <text class="bx-s" x="706" y="134" text-anchor="middle">Claude · Codex …</text>
+  <rect class="bx-code" x="818" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="906" y="94" text-anchor="middle">⑤ My PC</text>
+  <text class="bx-s" x="906" y="116" text-anchor="middle">runs commands,</text>
+  <text class="bx-s" x="906" y="134" text-anchor="middle">reads and writes files</text>
+  <path d="M186 106 H204 M198 100 L204 106 L198 112 M386 106 H396 M406 106 H414 M408 100 L414 106 L408 112 M596 106 H614 M608 100 L614 106 L608 112 M796 106 H814 M808 100 L814 106 L808 112" stroke="#0C0D10" stroke-width="1.5" fill="none"/>
+  <path d="M401 30 V198" stroke="#D97757" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="cap" x="96" y="180" text-anchor="middle">a customer orders</text>
+  <text class="cap" x="296" y="180" text-anchor="middle">the counter</text>
+  <text class="cap" x="506" y="180" text-anchor="middle">order tickets</text>
+  <text class="cap" x="706" y="180" text-anchor="middle">the cook</text>
+  <text class="cap" x="906" y="180" text-anchor="middle">the kitchen</text>
+  <text class="cap cap-p" x="401" y="218" text-anchor="middle">the line a human holds</text>
+  <path d="M560 238 H14 M22 232 L14 238 L22 244" stroke="#A6A39A" stroke-width="1.5" fill="none"/>
+  <text class="cap" x="994" y="243" text-anchor="end">the answer walks the same path back</text>
+  <path class="rule" d="M0 262 H1000 M580 280 V610"/>
+  <text class="cap cap-i" x="4" y="296">② Before the line — three tiers</text>
+  <rect class="bx-code" x="160" y="312" width="240" height="56" rx="4"/>
+  <text class="bx-t" x="280" y="336" text-anchor="middle">Adapter — the door check</text>
+  <text class="bx-s" x="280" y="356" text-anchor="middle">sees who sent it, picks a tier</text>
+  <path d="M280 368 V384 M93 384 H467 M93 384 V400 M280 384 V400 M467 384 V400" stroke="#0C0D10" stroke-width="1.5" fill="none"/>
+  <rect class="bx-llm" x="5" y="400" width="176" height="52" rx="4"/>
+  <text class="bx-t" x="93" y="422" text-anchor="middle">Owner (me)</text>
+  <text class="bx-s" x="93" y="442" text-anchor="middle">anywhere</text>
+  <rect class="bx-code" x="192" y="400" width="176" height="52" rx="4"/>
+  <text class="bx-t" x="280" y="422" text-anchor="middle">Org member</text>
+  <text class="bx-s" x="280" y="442" text-anchor="middle">in set channels</text>
+  <rect class="bx-code" x="379" y="400" width="176" height="52" rx="4"/>
+  <text class="bx-t" x="467" y="422" text-anchor="middle">Guest</text>
+  <text class="bx-s" x="467" y="442" text-anchor="middle">in invited channels</text>
+  <text class="cap cap-i" x="17" y="478">✓ run commands</text>
+  <text class="cap cap-i" x="17" y="502">✓ read and write files</text>
+  <text class="cap cap-i" x="17" y="526">✓ use tools</text>
+  <text class="cap cap-i" x="17" y="550">✓ DMs work too</text>
+  <text class="cap cap-i" x="204" y="478">✓ read named folders</text>
+  <text class="cap cap-p" x="204" y="502">✕ write</text>
+  <text class="cap cap-i" x="204" y="526">✓ allowed commands</text>
+  <text class="cap cap-i" x="204" y="550">✓ hourly limit</text>
+  <text class="cap cap-i" x="391" y="478">✓ read allowlist only</text>
+  <text class="cap cap-p" x="391" y="502">✕ write</text>
+  <text class="cap cap-p" x="391" y="526">✕ run commands</text>
+  <text class="cap cap-p" x="391" y="550">✕ use tools</text>
+  <path d="M5 570 H555" stroke="#c3c6cc" stroke-width="1" stroke-dasharray="4 4"/>
+  <text class="gt" x="280" y="596" text-anchor="middle">Refused — unknown senders · DMs from anyone but the owner</text>
+  <text class="cap cap-i" x="604" y="296">③ Both ends swap out</text>
+  <text class="lbl" x="660" y="330" text-anchor="middle">Front · messenger</text>
+  <text class="lbl" x="940" y="330" text-anchor="middle">Back · AI</text>
+  <rect class="lane" x="605" y="342" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="660" y="362" text-anchor="middle">Slack</text>
+  <rect class="lane" x="605" y="380" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="660" y="400" text-anchor="middle">Discord</text>
+  <text class="cap" x="660" y="438" text-anchor="middle">+ any messenger</text>
+  <rect class="lane" x="885" y="342" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="940" y="362" text-anchor="middle">Claude</text>
+  <rect class="lane" x="885" y="380" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="940" y="400" text-anchor="middle">Codex</text>
+  <text class="cap" x="940" y="438" text-anchor="middle">+ any AI</text>
+  <rect class="bx-code" x="728" y="342" width="144" height="104" rx="4"/>
+  <text class="bx-t" x="800" y="370" text-anchor="middle">The middle</text>
+  <text class="bx-s" x="800" y="394" text-anchor="middle">job line · memory</text>
+  <text class="bx-s" x="800" y="413" text-anchor="middle">calls the AI</text>
+  <text class="bx-s" x="800" y="432" text-anchor="middle">only one</text>
+  <path d="M715 357 H728 M715 395 H728 M872 357 H885 M872 395 H885" stroke="#0C0D10" stroke-width="1.5" fill="none"/>
+  <rect class="lane" x="604" y="466" width="392" height="66" rx="4"/>
+  <text class="cap cap-on" x="620" y="493">When an AI company suddenly shut its doors,</text>
+  <text class="cap cap-i" x="620" y="517">one part was swapped and it kept going</text>
+  <text class="cap" x="604" y="568">No API key: it drives the AI app that is</text>
+  <text class="cap" x="604" y="592">already signed in on my PC → flat monthly fee</text>
+</svg>

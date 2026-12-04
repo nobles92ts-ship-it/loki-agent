@@ -6,6 +6,10 @@
 
 API 키 없음. 건바이건 과금 없음. 내 파일, 내 셸, 내 Claude — 폰에서 닿는다.
 
+<p align="center"><img src="docs/images/overview.ko.svg" alt="Loki 한 장 요약: 말이 지나는 길, 누가 어디까지 시킬 수 있는지, 메신저와 AI를 갈아 끼우는 법" width="100%"></p>
+
+<sub>위는 말이 지나는 길, 왼쪽 아래는 누가 어디까지 시킬 수 있는지, 오른쪽 아래는 어떻게 갈아 끼우는지다.</sub>
+
 ```
 Slack 또는 Discord — DM / @멘션
         │  아웃바운드 웹소켓 (공개 URL 불필요)

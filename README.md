@@ -6,6 +6,10 @@
 
 No API key. No per-call billing. Your files, your shell, your Claude — reachable from your phone.
 
+<p align="center"><img src="docs/images/overview.en.svg" alt="Loki on one page: the path a message takes, who may ask for what, and how the messenger and the AI swap out" width="100%"></p>
+
+<sub>The top is the path a message takes, bottom left is who may ask for what, bottom right is how the ends swap.</sub>
+
 ```
 Slack or Discord — DM / @mention
         │  websocket out (no public URL needed)

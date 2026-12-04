@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 1048 668" width="1048" height="668" role="img" aria-label="Loki 한 장 요약. 1, 말 한마디가 지나는 길: 메신저, 어댑터, 일 대기줄, AI, 내 PC 다섯 칸을 지나고, 어댑터와 대기줄 사이에 사람이 지키는 선이 있으며, 답은 같은 길을 거꾸로 돌아온다. 2, 선을 넘기 전에 어댑터가 보낸 사람을 주인, 조직 멤버, 손님 세 등급으로 나눈다. 주인은 전부, 조직 멤버는 정해진 폴더 읽기와 허락된 명령만, 손님은 허락된 폴더 읽기만 하고 명령 실행과 도구 사용이 막힌다. 3, 앞쪽 메신저와 뒤쪽 AI는 갈아 끼우고 가운데 몸통은 하나다.">
+<style>
+.bg{fill:#FAF9F5;stroke:#E3E1D9;stroke-width:1.5}
+.lane{fill:#E3E1D9}
+.bx-code{fill:#141413}
+.bx-llm{fill:#A8482A}
+.bx-t{fill:#F0EEE6;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;font-size:14.5px;font-weight:700}
+.bx-s{fill:#F0EEE6;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;font-size:12.5px}
+.lbl{fill:#6C6B68;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;font-size:12.5px;letter-spacing:0}
+.gate{fill:#D97757}
+.gt{fill:#141413;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;font-size:12.5px}
+.cap{fill:#6C6B68;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;font-size:14px}
+.cap-p{fill:#A8482A}
+.cap-i{fill:#141413;font-weight:700}
+.cap-on{fill:#141413}
+.rule{stroke:#E3E1D9;stroke-width:1}
+</style>
+<rect class="bg" x="-23" y="-23" width="1046" height="666" rx="14"/>
+<text class="cap cap-i" x="4" y="18">① 말 한마디가 지나는 길</text>
+  <text class="lbl" x="8" y="46">바깥 — 누구나 말을 건다</text>
+  <text class="lbl" x="418" y="46">내 PC 안 — 여기부터 진짜로 실행된다</text>
+  <rect class="bx-llm" x="8" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="96" y="94" text-anchor="middle">① 메신저</text>
+  <text class="bx-s" x="96" y="116" text-anchor="middle">슬랙 · 디스코드에</text>
+  <text class="bx-s" x="96" y="134" text-anchor="middle">말을 건다</text>
+  <rect class="bx-llm" x="208" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="296" y="94" text-anchor="middle">② 어댑터</text>
+  <text class="bx-s" x="296" y="116" text-anchor="middle">말 모양을 맞추고</text>
+  <text class="bx-s" x="296" y="134" text-anchor="middle">출입증을 본다</text>
+  <rect class="bx-code" x="418" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="506" y="94" text-anchor="middle">③ 일 대기줄</text>
+  <text class="bx-s" x="506" y="116" text-anchor="middle">차례로 세운다</text>
+  <text class="bx-s" x="506" y="134" text-anchor="middle">한 번에 둘까지</text>
+  <rect class="bx-code" x="618" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="706" y="94" text-anchor="middle">④ AI</text>
+  <text class="bx-s" x="706" y="116" text-anchor="middle">무엇을 할지 생각</text>
+  <text class="bx-s" x="706" y="134" text-anchor="middle">Claude · Codex 등</text>
+  <rect class="bx-code" x="818" y="58" width="176" height="96" rx="4"/>
+  <text class="bx-t" x="906" y="94" text-anchor="middle">⑤ 내 PC</text>
+  <text class="bx-s" x="906" y="116" text-anchor="middle">명령 실행</text>
+  <text class="bx-s" x="906" y="134" text-anchor="middle">파일 읽고 쓰기</text>
+  <path d="M186 106 H204 M198 100 L204 106 L198 112 M386 106 H396 M406 106 H414 M408 100 L414 106 L408 112 M596 106 H614 M608 100 L614 106 L608 112 M796 106 H814 M808 100 L814 106 L808 112" stroke="#0C0D10" stroke-width="1.5" fill="none"/>
+  <path d="M401 30 V198" stroke="#D97757" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="cap" x="96" y="180" text-anchor="middle">손님이 주문</text>
+  <text class="cap" x="296" y="180" text-anchor="middle">카운터</text>
+  <text class="cap" x="506" y="180" text-anchor="middle">주문표 줄</text>
+  <text class="cap" x="706" y="180" text-anchor="middle">요리사</text>
+  <text class="cap" x="906" y="180" text-anchor="middle">주방</text>
+  <text class="cap cap-p" x="401" y="218" text-anchor="middle">사람이 지키는 선</text>
+  <path d="M560 238 H14 M22 232 L14 238 L22 244" stroke="#A6A39A" stroke-width="1.5" fill="none"/>
+  <text class="cap" x="994" y="243" text-anchor="end">답은 같은 길을 거꾸로 돌아온다</text>
+  <path class="rule" d="M0 262 H1000 M580 280 V610"/>
+  <text class="cap cap-i" x="4" y="296">② 선을 넘기 전에 — 세 등급</text>
+  <rect class="bx-code" x="160" y="312" width="240" height="56" rx="4"/>
+  <text class="bx-t" x="280" y="336" text-anchor="middle">어댑터 — 출입 확인</text>
+  <text class="bx-s" x="280" y="356" text-anchor="middle">누가 보냈나 보고 등급을 정한다</text>
+  <path d="M280 368 V384 M93 384 H467 M93 384 V400 M280 384 V400 M467 384 V400" stroke="#0C0D10" stroke-width="1.5" fill="none"/>
+  <rect class="bx-llm" x="5" y="400" width="176" height="52" rx="4"/>
+  <text class="bx-t" x="93" y="422" text-anchor="middle">주인 (저)</text>
+  <text class="bx-s" x="93" y="442" text-anchor="middle">어디서나</text>
+  <rect class="bx-code" x="192" y="400" width="176" height="52" rx="4"/>
+  <text class="bx-t" x="280" y="422" text-anchor="middle">조직 멤버</text>
+  <text class="bx-s" x="280" y="442" text-anchor="middle">정해진 채널에서</text>
+  <rect class="bx-code" x="379" y="400" width="176" height="52" rx="4"/>
+  <text class="bx-t" x="467" y="422" text-anchor="middle">손님</text>
+  <text class="bx-s" x="467" y="442" text-anchor="middle">초대된 채널에서</text>
+  <text class="cap cap-i" x="17" y="478">✓ 명령 실행</text>
+  <text class="cap cap-i" x="17" y="502">✓ 파일 읽기 · 쓰기</text>
+  <text class="cap cap-i" x="17" y="526">✓ 도구 사용</text>
+  <text class="cap cap-i" x="17" y="550">✓ 1:1 메시지도 OK</text>
+  <text class="cap cap-i" x="204" y="478">✓ 정해진 폴더 읽기</text>
+  <text class="cap cap-p" x="204" y="502">✕ 쓰기</text>
+  <text class="cap cap-i" x="204" y="526">✓ 허락된 명령만</text>
+  <text class="cap cap-i" x="204" y="550">✓ 시간당 횟수 제한</text>
+  <text class="cap cap-i" x="391" y="478">✓ 허락된 폴더만 읽기</text>
+  <text class="cap cap-p" x="391" y="502">✕ 쓰기</text>
+  <text class="cap cap-p" x="391" y="526">✕ 명령 실행</text>
+  <text class="cap cap-p" x="391" y="550">✕ 도구 사용</text>
+  <path d="M5 570 H555" stroke="#c3c6cc" stroke-width="1" stroke-dasharray="4 4"/>
+  <text class="gt" x="280" y="596" text-anchor="middle">받지 않음 — 모르는 사람의 말 · 주인 아닌 사람의 1:1 메시지</text>
+  <text class="cap cap-i" x="604" y="296">③ 양쪽 끝은 갈아 끼운다</text>
+  <text class="lbl" x="660" y="330" text-anchor="middle">앞쪽 · 메신저</text>
+  <text class="lbl" x="940" y="330" text-anchor="middle">뒤쪽 · AI</text>
+  <rect class="lane" x="605" y="342" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="660" y="362" text-anchor="middle">슬랙</text>
+  <rect class="lane" x="605" y="380" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="660" y="400" text-anchor="middle">디스코드</text>
+  <text class="cap" x="660" y="438" text-anchor="middle">+ 다른 메신저</text>
+  <rect class="lane" x="885" y="342" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="940" y="362" text-anchor="middle">Claude</text>
+  <rect class="lane" x="885" y="380" width="110" height="30" rx="15"/>
+  <text class="cap cap-on" x="940" y="400" text-anchor="middle">Codex</text>
+  <text class="cap" x="940" y="438" text-anchor="middle">+ 다른 AI</text>
+  <rect class="bx-code" x="728" y="342" width="144" height="104" rx="4"/>
+  <text class="bx-t" x="800" y="370" text-anchor="middle">가운데 몸통</text>
+  <text class="bx-s" x="800" y="394" text-anchor="middle">대기줄 · 대화 기억</text>
+  <text class="bx-s" x="800" y="413" text-anchor="middle">AI 부르기</text>
+  <text class="bx-s" x="800" y="432" text-anchor="middle">딱 하나</text>
+  <path d="M715 357 H728 M715 395 H728 M872 357 H885 M872 395 H885" stroke="#0C0D10" stroke-width="1.5" fill="none"/>
+  <rect class="lane" x="604" y="466" width="392" height="66" rx="4"/>
+  <text class="cap cap-on" x="620" y="493">AI 회사 하나가 갑자기 문을 닫았을 때도</text>
+  <text class="cap cap-i" x="620" y="517">연결 부품 하나만 바꾸고 계속 갔다</text>
+  <text class="cap" x="604" y="568">열쇠(API 키) 대신 이미 로그인된 AI 프로그램을</text>
+  <text class="cap" x="604" y="592">켜서 부린다 → 요금은 월정액 그대로</text>
+</svg>
