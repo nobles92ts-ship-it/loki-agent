@@ -36,8 +36,8 @@ import urllib.request
 
 from ...core import (alias, autolisten, blocked, brain, budget, commands,
                      config, dedup, files, guard, health, jobs, orgs,
-                     ratelimit, scheduler, scope, selftest, sessions, tgmarkup,
-                     usage)
+                     providers, ratelimit, scheduler, scope, selftest,
+                     sessions, tgmarkup, usage)
 from ...core.config import log, require, t
 from ...core.prompt import build_prompt
 
@@ -542,6 +542,7 @@ def run() -> None:
 
     health.start("telegram")
     jobs.start(_handle, _on_job_error, kill=brain.tree_kill)
+    providers.warm_shared()
     scheduler.start(_fire_schedule)
     log.info("worker starting platform=telegram allowlist=%s work_dir=%s mode=%s",
              OWNER_ID, config.WORK_DIR, config.PERMISSION_MODE)

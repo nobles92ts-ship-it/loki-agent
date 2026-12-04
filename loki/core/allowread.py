@@ -32,6 +32,7 @@ import itertools
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 from . import config, files, guard, scope, searchindex
@@ -56,7 +57,9 @@ MAX_SECTION_CHARS = 1500    # small beside MAX_TOTAL_CHARS, so requested files s
 TEXT_SUFFIXES = {".md", ".txt", ".csv", ".tsv", ".json", ".yaml", ".yml",
                  ".html", ".htm", ".xml", ".log", ".ini", ".toml", ".rst"}
 SHEET_SUFFIXES = {".xlsx", ".xlsm"}
-_sheets: dict = {}                    # (path, mtime, size) → rendered text
+MAX_CACHED_CHARS = 2 * MAX_SEARCH_BYTES   # texts kept between searches, all files
+_texts: dict = {}                     # (path, mtime, size) → (text, lowered text)
+_cached_chars = 0
 _SECRET_NAME = re.compile(
     r"(^\.env|\.pem$|\.key$|\.p12$|\.pfx$|\.kdbx$|id_rsa|id_ed25519|credential|"
     r"secret|token|password|\.sqlite|\.db$)", re.I)
@@ -177,28 +180,53 @@ def _letters(i: int) -> str:
 
 def _text(rp: Path) -> str | None:
     """A readable file's text — a spreadsheet rendered by :func:`_render_sheets`
-    and kept until the file changes — or None if it changed, grew past its cap
-    or cannot be parsed."""
+    — or None if it changed, grew past its cap or cannot be parsed."""
+    got = _cached(rp)
+    return got[0] if got else None
+
+
+def _cached(rp: Path) -> tuple[str, str] | None:
+    """(text, lowered text with ``=`` as a space), kept until the file changes.
+
+    Every search reads every shared file, and rereading, decoding and
+    lowercasing a share of a few thousand files took seconds per search on a
+    real install; a stat a file is cheap. A changed file has a new key, so a
+    stale text is never served. Past MAX_CACHED_CHARS the cache starts over."""
+    global _cached_chars
     try:
-        if rp.suffix.lower() not in SHEET_SUFFIXES:
-            with rp.open("rb") as f:
-                data = f.read(MAX_FILE_BYTES + 1)
-            if len(data) > MAX_FILE_BYTES:
-                return None
-            return data.decode("utf-8", errors="replace")
         st = rp.stat()
         key = (str(rp), st.st_mtime_ns, st.st_size)
-        if key not in _sheets:
-            with rp.open("rb") as f:
-                data = f.read(MAX_SHEET_BYTES + 1)
-            if len(data) > MAX_SHEET_BYTES:
-                return None
-            if len(_sheets) >= 256:
-                _sheets.clear()
-            _sheets[key] = _render_sheets(files.sheet_rows(data))
-        return _sheets[key]
+        if key in _texts:
+            return _texts[key]
+        sheet = rp.suffix.lower() in SHEET_SUFFIXES
+        cap = MAX_SHEET_BYTES if sheet else MAX_FILE_BYTES
+        with rp.open("rb") as f:
+            data = f.read(cap + 1)
+        if len(data) > cap:
+            return None
+        text = (_render_sheets(files.sheet_rows(data)) if sheet
+                else data.decode("utf-8", errors="replace"))
+        entry = (text, text.lower().replace("=", " "))
+        size = len(text) + len(entry[1])
+        if _cached_chars + size > MAX_CACHED_CHARS:
+            _texts.clear()
+            _cached_chars = 0
+        _texts[key] = entry
+        _cached_chars += size
+        return entry
     except Exception:                       # gone, locked, or not really a zip
         return None
+
+
+def warm(roots: list[Path]) -> None:
+    """Read every shared file once, so the first search after a start does not
+    pay for parsing every spreadsheet — measured at 15 s against 6 s warm."""
+    try:
+        t = time.perf_counter()
+        n = sum(1 for rp in _walk(roots) if _cached(rp))
+        log.info("allowread: warmed %d files in %.1fs", n, time.perf_counter() - t)
+    except Exception:
+        log.exception("allowread: warm-up failed")
 
 
 def _label(rp: Path, roots: list[Path]) -> str:
@@ -275,7 +303,11 @@ def _scores(line: str, lows: list[str], words: list[list[str]]) -> list[int]:
     so "Type stealth" is as written in a spreadsheet row's ``Type=stealth`` —
     not merely apart, as in a row whose name says stealth and whose Type is
     something else."""
-    low = line.lower().replace("=", " ")
+    return _scores_low(line.lower().replace("=", " "), lows, words)
+
+
+def _scores_low(low: str, lows: list[str], words: list[list[str]]) -> list[int]:
+    """:func:`_scores` of a line already lowered, as the text cache keeps it."""
     return [2 if k in low else 1 if all(w in low for w in ws) else 0
             for k, ws in zip(lows, words)]
 
@@ -330,22 +362,31 @@ def _line_hits(roots: list[Path], kws: list[str]) -> list[str]:
     lows = [k.lower().replace("=", " ") for k in kws]
     words = [k.split() for k in lows]
     squashed = [s for k in lows if (s := _squash(k))]
+    any_word = re.compile("|".join(
+        re.escape(w) for w in sorted({w for ws in words for w in ws}, key=len,
+                                     reverse=True))).search
     ranked = []
     scanned = 0
     for rp in _walk(roots):
         remaining = MAX_SEARCH_BYTES - scanned
         if remaining <= 0:
             break
-        text = _text(rp)
-        if text is None:
+        got = _cached(rp)
+        if got is None:
             continue
-        text = text[:remaining]
+        text, low = got
+        if len(text) > remaining:           # the last file the byte cap reaches
+            text = text[:remaining]
+            low = text.lower().replace("=", " ")
         scanned += len(text)
-        low = text.lower()
         if not any(all(w in low for w in ws) for ws in words):
             continue                        # most files: no line to look at
-        found = [(s, i, line) for i, line in enumerate(text.splitlines())
-                 if any(s := _scores(line, lows, words))]
+        # Lowering never adds or removes a line break, so the lines pair up.
+        # A line without any keyword word cannot score: one regex call per
+        # line skips it before the per-keyword checks.
+        found = [(s, i, line) for i, (line, ll) in
+                 enumerate(zip(text.splitlines(), low.splitlines()))
+                 if any_word(ll) and any(s := _scores_low(ll, lows, words))]
         if found:
             named = sum(k in _squash(rp.name) for k in squashed)
             kinds = sum(any(s[j] for s, _, _ in found) for j in range(len(lows)))

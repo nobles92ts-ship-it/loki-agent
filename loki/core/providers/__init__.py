@@ -40,7 +40,7 @@ from __future__ import annotations
 import json
 import threading
 
-from .. import allowread, config
+from .. import allowread, config, scope
 from ..config import log
 from . import antigravity, base, claude, codex, gemini, groq, kimi
 
@@ -136,6 +136,17 @@ def sealable(mod) -> bool:
     Slack guest grants can be supplied by Loki's capped host-side reader.
     """
     return config.RESTRICTED_MODE == "sealed" and bool(getattr(mod, "SEALED", False))
+
+
+def warm_shared() -> None:
+    """When requests run sealed, read the shared folders once in the background
+    at start, so the first search does not parse every spreadsheet."""
+    if not sealable(current()):
+        return
+    roots = scope.read_roots(scope.guest_scope()[1])
+    if roots:
+        threading.Thread(target=allowread.warm, args=(roots,), daemon=True,
+                         name="allowread-warm").start()
 
 
 def run(prompt: str, resume_id: str | None,

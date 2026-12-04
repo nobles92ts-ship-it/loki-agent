@@ -24,7 +24,8 @@ import discord
 
 from ...core import (alias, autolisten, blocked, brain, budget, commands,
                      config, dedup, files, guard, health, jobs, orgs,
-                     ratelimit, scheduler, scope, selftest, sessions, usage)
+                     providers, ratelimit, scheduler, scope, selftest,
+                     sessions, usage)
 from ...core.config import log, require, t
 from ...core.prompt import build_prompt
 
@@ -535,6 +536,7 @@ def run() -> None:
     selftest.run()
     health.start("discord")
     jobs.start(_handle, _on_job_error, kill=brain.tree_kill)
+    providers.warm_shared()
     scheduler.start(_fire_schedule)
     log.info("worker starting platform=discord allowlist=%s work_dir=%s mode=%s",
              OWNER_ID, config.WORK_DIR, config.PERMISSION_MODE)

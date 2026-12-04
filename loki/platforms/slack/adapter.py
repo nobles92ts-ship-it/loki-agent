@@ -19,8 +19,8 @@ from slack_bolt.adapter.socket_mode import SocketModeHandler
 
 from ...core import (alias, autolisten, blocked, botallow, botmute, brain, budget,
                      commands, config, dedup, files, guard, health, jobs,
-                     mrkdwn, orgs, ratelimit, scheduler, scope, selftest,
-                     sessions, usage)
+                     mrkdwn, orgs, providers, ratelimit, scheduler, scope,
+                     selftest, sessions, usage)
 from ...core.config import log, require, t
 from ...core.prompt import build_prompt
 from . import assistant, checklists, polls
@@ -958,6 +958,7 @@ def run() -> None:
     health.start("slack", connected=lambda: bool(
         handler.client and handler.client.is_connected()))
     jobs.start(_handle, _on_job_error, kill=brain.tree_kill)
+    providers.warm_shared()
     scheduler.start(_fire_schedule)
     assistant.start(app, _owner_dm)     # nudges Loki raises without being asked
     log.info("worker starting allowlist=%s work_dir=%s mode=%s lang=%s conc=%s",

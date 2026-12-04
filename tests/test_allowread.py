@@ -207,6 +207,34 @@ def test_a_column_equal_to_the_value_beats_the_value_elsewhere(tree):
     assert hits[0].endswith("[Buffs row 21] Name=shadow step | Type=stealth")
 
 
+def test_a_cached_text_is_dropped_when_the_file_changes(tree):
+    # Texts are kept between searches so a search does not reread the share;
+    # a file that changes must be searched as it is now, not as it was.
+    page = tree["shared"] / "plan.md"
+    page.write_text("launch on monday\n", encoding="utf-8")
+    assert "monday" in allowread.search(tree["roots"], ["launch"])
+    page.write_text("launch moved to friday\n", encoding="utf-8")
+    st = page.stat()
+    os.utime(page, ns=(st.st_atime_ns, st.st_mtime_ns + 10**9))
+    out = allowread.search(tree["roots"], ["launch"])
+    assert "friday" in out and "monday" not in out
+
+
+def test_warm_reads_the_share_once_and_the_cache_starts_over_past_its_cap(
+        tree, monkeypatch):
+    monkeypatch.setattr(allowread, "_texts", {})
+    monkeypatch.setattr(allowread, "_cached_chars", 0)
+    allowread.warm(tree["roots"])
+    names = {Path(k[0]).name for k in allowread._texts}
+    assert {"guide.md", "notes.txt"} <= names
+    assert not names & {".env", "api_token.txt", "secret.md"}
+    monkeypatch.setattr(allowread, "MAX_CACHED_CHARS", 1)
+    allowread._cached(tree["shared"] / "guide.md")      # already cached: kept
+    (tree["shared"] / "new.md").write_text("fresh\n", encoding="utf-8")
+    allowread._cached(tree["shared"] / "new.md")
+    assert [Path(k[0]).name for k in allowread._texts] == ["new.md"]
+
+
 def test_manifest_grants_become_roots(tree):
     manifest = f"## Allowed paths\n- {tree['shared']}\\sub\n"
     assert scope.read_roots(manifest) == [Path(str(tree["work"].resolve())) / "docs"]
