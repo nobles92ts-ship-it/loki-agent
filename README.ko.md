@@ -2,22 +2,22 @@
 
 [![CI](https://github.com/nobles92ts-ship-it/loki-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/nobles92ts-ship-it/loki-agent/actions/workflows/ci.yml)
 
-**내 PC와 대화하기.** Loki는 Slack이나 Discord를 내 컴퓨터에서 도는 [Claude Code](https://claude.com/claude-code)에 연결해주는 작은 로컬 에이전트다 — 이미 쓰고 있는 Claude 구독으로 돌아간다.
+**내 PC와 대화하기.** Loki는 Slack, Discord, Telegram을 내 PC에서 실행하는 코딩 에이전트 CLI에 연결한다. Claude Code와 Codex CLI는 기존 로그인으로 사용할 수 있다. 다른 선택지는 [제공자](#제공자--어느-에이전트가-답할지)에서 확인할 수 있다.
 
-API 키 없음. 건바이건 과금 없음. 내 파일, 내 셸, 내 Claude — 폰에서 닿는다.
+v1.13.0에서는 로컬 의미 검색 후보를 추가하고, 소유자가 직접 붙인 링크를 읽는 연동을 선택적으로 설정할 수 있다. [릴리스 노트](https://github.com/nobles92ts-ship-it/loki-agent/releases/tag/v1.13.0)
 
 <p align="center"><img src="docs/images/overview.ko.svg" alt="Loki 한 장 요약: 말이 지나는 길, 누가 어디까지 시킬 수 있는지, 메신저와 AI를 갈아 끼우는 법" width="100%"></p>
 
 <sub>위는 말이 지나는 길, 왼쪽 아래는 누가 어디까지 시킬 수 있는지, 오른쪽 아래는 어떻게 갈아 끼우는지다.</sub>
 
 ```
-Slack 또는 Discord — DM / @멘션
-        │  아웃바운드 웹소켓 (공개 URL 불필요)
+Slack, Discord 또는 Telegram — DM / @멘션
+        │  아웃바운드 연결 (공개 URL 불필요)
         ▼
   Loki (이 레포, 내 PC에서 실행)
-        │  공식 CLI 실행:  claude -p
+        │  설정한 CLI 실행
         ▼
-  Claude Code  ──  WORK_DIR에서 파일 읽기/쓰기·명령 실행
+  코딩 에이전트  ──  권한 범위 내에서 WORK_DIR의 작업 수행
         │
         ▼
   결과가 스레드로 돌아옴
@@ -25,11 +25,11 @@ Slack 또는 Discord — DM / @멘션
 
 ## 왜 Loki인가
 
-- **구독으로 구동** — 두뇌가 공식 `claude` CLI(내 Pro/Max 로그인). `sk-…` 키도, 월말 종량 청구서도 없다.
+- **기존 로그인 사용** — Claude Code와 Codex CLI는 지원되는 구독으로 로그인하면 API 키 없이 실행할 수 있다.
 - **진짜 로컬** — 폴더 요약, 스크립트 수정, 빌드 실행까지 *내 PC에서*. 권한 수위는 내가 정한다.
 - **게스트는 읽기전용** — 채널에서 누구나 `@Loki` 가능하지만, 게스트 호출은 코드 레벨에서 읽기전용 강제. 쓰기/실행은 오너 DM만.
 - **맥락 인지** — 스레드에서 부르면 스레드를, 채널에서 그냥 부르면 최근 채널 대화를 읽는다. 모든 맥락은 *지시가 아닌 데이터*로 감싼다(인젝션 가드). 멘션조차 생략하고 싶으면 `!listen`으로 스레드/채널을 자동청취 존으로.
-- **대화를 기억함** — DM과 스레드는 각자의 Claude 세션을 유지한다. "이번엔 저쪽 폴더도 똑같이 해줘"가 그냥 통한다. `SESSION_IDLE_MIN`(기본 2시간)만큼 조용하면 자동으로 리셋되고, `!new`로 즉시 리셋할 수도 있다.
+- **대화를 기억함** — 세션 재개를 지원하는 프로바이더에서는 DM과 스레드가 각각의 대화를 유지한다. `SESSION_IDLE_MIN`(기본 2시간)만큼 조용하면 자동으로 리셋되고, `!new`로 즉시 리셋할 수도 있다.
 - **Slack *과* Discord** — 같은 봇, 같은 권한, 같은 명령. `loki/core`는 플랫폼 무관이고 어댑터는 얇다([로드맵](#로드맵)).
 
 ## 빠른 시작

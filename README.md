@@ -2,22 +2,22 @@
 
 [![CI](https://github.com/nobles92ts-ship-it/loki-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/nobles92ts-ship-it/loki-agent/actions/workflows/ci.yml)
 
-**Chat with your own PC.** Loki is a small local agent that connects Slack or Discord to [Claude Code](https://claude.com/claude-code) running on your machine — powered by the Claude subscription you already have.
+**Chat with your own PC.** Loki connects Slack, Discord, or Telegram to a coding-agent CLI running on your machine. Claude Code and Codex CLI can use your existing sign-in. See [providers](#providers--which-agent-answers) for the other options.
 
-No API key. No per-call billing. Your files, your shell, your Claude — reachable from your phone.
+With v1.13.0, you can add local semantic search suggestions and configure an optional reader for links you paste as the owner. [Release notes](https://github.com/nobles92ts-ship-it/loki-agent/releases/tag/v1.13.0)
 
 <p align="center"><img src="docs/images/overview.en.svg" alt="Loki on one page: the path a message takes, who may ask for what, and how the messenger and the AI swap out" width="100%"></p>
 
 <sub>The top is the path a message takes, bottom left is who may ask for what, bottom right is how the ends swap.</sub>
 
 ```
-Slack or Discord — DM / @mention
-        │  websocket out (no public URL needed)
+Slack, Discord, or Telegram — DM / @mention
+        │  outbound connection (no public URL needed)
         ▼
   Loki (this repo, runs on your PC)
-        │  spawns the official CLI:  claude -p
+        │  starts the configured CLI
         ▼
-  Claude Code  ──  reads/writes files, runs commands in WORK_DIR
+  Coding agent  ──  works in WORK_DIR within its permissions
         │
         ▼
   answer posted back to the thread
@@ -25,11 +25,11 @@ Slack or Discord — DM / @mention
 
 ## Why Loki
 
-- **Subscription-powered** — the brain is the official `claude` CLI using your Pro/Max login. No `sk-…` key, no metered bill at the end of the month.
+- **Uses your existing sign-in** — Claude Code and Codex CLI can run without an API key when signed in to a supported plan.
 - **Actually local** — Loki works on *your* PC: summarize a folder, fix a script, run a build. You decide how much power it gets.
 - **Guests stay read-only** — anyone may `@Loki` in a channel, but guest calls are hard-forced into read-only mode. Only the owner's DM can write/execute.
 - **Context aware** — mention it in a thread and it reads the thread; mention it bare in a channel and it reads recent channel history. All context is wrapped as *data, not instructions* (prompt-injection guard). Or skip the mention entirely: `!listen` turns a thread/channel into an auto-listen zone.
-- **Remembers the conversation** — a DM or thread keeps its Claude session, so "now do the same for the other folder" just works. It resets after `SESSION_IDLE_MIN` of silence (default 2 h) so tomorrow starts clean, and `!new` resets it on demand.
+- **Remembers the conversation** — a DM or thread keeps its agent session on providers that support resuming. It resets after `SESSION_IDLE_MIN` of silence (default 2 h), and `!new` resets it on demand.
 - **Slack *and* Discord** — the same bot, the same permissions, the same commands. `loki/core` is platform-agnostic; adapters are thin ([roadmap](#roadmap)).
 
 ## Quick start
