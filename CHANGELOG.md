@@ -1,5 +1,16 @@
 # Changelog
 
+## [v1.13.0] 2026-12-16
+
+### Additions
+
+- An optional local ranker can suggest existing index titles alongside keyword results. Loki still checks the file allowlist before reading original content, and keyword search continues if the ranker times out.
+- **A sealed run answered "I cannot open that link" to a spreadsheet the owner pasted.** It has no tools, so a link is only a string to it, and the owner had to export the tab and attach it. The private extension may now define `link_documents(text)`: the adapter calls it with the owner's own message — never someone else's, never the thread's — and adds what it returns to the run's context, as it already does with attached documents. The model still gets no tool and no token; whatever reads the link runs in Loki's own process. A reader that fails is logged and the answer goes on without it.
+
+### Fixes
+
+- Sealed Codex runs no longer pass the retired `include_apply_patch_tool` override. They still use the read-only sandbox and disable tool-bearing features.
+
 ## [v1.12.3] 2026-12-04
 
 A sealed search no longer rereads the whole share every time.

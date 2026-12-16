@@ -962,6 +962,8 @@ OWNER_MODE = (os.environ.get("LOKI_OWNER_MODE", "").strip().lower() or "full")
 # off. The source label narrows it to one source inside that database.
 SEARCH_INDEX = os.environ.get("LOKI_SEARCH_INDEX", "").strip()
 SEARCH_INDEX_SOURCE = os.environ.get("LOKI_SEARCH_INDEX_SOURCE", "").strip()
+SEARCH_RANKER = os.environ.get("LOKI_SEARCH_RANKER", "").strip()
+SEARCH_PYTHON = os.environ.get("LOKI_SEARCH_PYTHON", "").strip()
 
 # Dedicated Claude account: point the spawned `claude` at its own config dir so
 # it authenticates as a specific account, independent of your terminal login.

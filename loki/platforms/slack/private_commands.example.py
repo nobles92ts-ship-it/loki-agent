@@ -11,6 +11,12 @@ Contract:
     return True  → you handled it; the adapter stops here
     return False → not yours; normal dispatch continues
 
+Optional:
+  link_documents(text: str) -> str
+    Called with the OWNER's own message only. Return the text behind links you
+    can read host-side (a spreadsheet, a wiki page), or "" — it is added to the
+    run's context, so a sealed run that cannot open a link still sees it.
+
 Rules of thumb (see docs/EXAMPLES.md):
   • Gate to the owner, a NAMED trusted-user allowlist from .env, or an
     organization's Commands grant (`orgs.allows_command(ctx.get("org"), "…")`)

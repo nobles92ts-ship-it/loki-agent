@@ -317,6 +317,21 @@ def _local_documents(paths: list[str]) -> str:
     return "\n\n".join(blocks)
 
 
+def _linked_documents(job: dict) -> str:
+    """Documents behind links in the owner's own message, read by the private
+    extension's ``link_documents(text)`` if it has one (a run that cannot open
+    a link gets the text instead). Only the owner's words: a link someone else
+    put in a thread must not pull a file out of the owner's accounts."""
+    reader = getattr(_private, "link_documents", None)
+    if job.get("kind") != "owner" or job.get("user") != ALLOWED_USER or reader is None:
+        return ""
+    try:
+        return reader(job.get("text") or "") or ""
+    except Exception:
+        log.exception("private link reader failed")
+        return ""
+
+
 def _download_attachments(items: list) -> tuple[list[str], list[str]]:
     """Download inbound attachments (owner-only, already classified) into the
     state inbox. Returns (image paths, document paths) for Claude to read."""
@@ -516,6 +531,9 @@ def _handle(job: dict) -> None:
             # the conversation hands over the ones it brought.
             docs = _local_documents(doc_paths)
             context = f"{context}\n\n{docs}" if context else docs
+        linked = _linked_documents(job)
+        if linked:
+            context = f"{context}\n\n{linked}" if context else linked
         prompt = build_prompt(context, job["text"], kind, scope_label,
                               session_key=job.get("session_key"))
         if doc_paths:

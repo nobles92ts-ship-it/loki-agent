@@ -414,6 +414,8 @@ A folder **outside** `WORK_DIR` — a data folder on another drive, say — can 
 
 Those sealed searches can also be ranked by a full-text index you already keep — `LOKI_SEARCH_INDEX`, a [context-mode](https://github.com/mksglu/context-mode) knowledge base whose chunk titles start with the file each chunk came from (index a bundle with one `# path` heading per file). The index only says *where* to look: Loki shows the sections it ranks first, each read from the shared file itself, before the plain line matches. A page outside the shared folders is dropped however high it ranks, the index's own text never reaches the model, and a missing or broken index leaves search as it was. `LOKI_SEARCH_INDEX_SOURCE` narrows it to one source label.
 
+For optional semantic suggestions, set LOKI_SEARCH_PYTHON and LOKI_SEARCH_RANKER to absolute paths to a trusted Python interpreter and a local script. The script receives search words as a JSON list on stdin. It must return a JSON list of up to 30 exact index titles within six seconds. Only titles in the configured source qualify. Loki checks access and reads the file again. Leave both settings empty to disable this step.
+
 ### Conversation basics
 
 - **Your DM is one running conversation** — just keep typing, no need to repeat yourself. Threads work the same way, each with its own memory.

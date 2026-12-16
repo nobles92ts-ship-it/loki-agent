@@ -18,8 +18,11 @@ places, and search carries on without them. The database is opened read-only.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 import sqlite3
+import subprocess
 from pathlib import Path
 
 from . import config
@@ -63,6 +66,43 @@ def _ranked(con: sqlite3.Connection, words: list[str]) -> list[str]:
     return sorted(score, key=lambda t: -score[t])
 
 
+def _semantic(con: sqlite3.Connection, words: list[str]) -> list[str]:
+    """An optional local helper can nominate only existing index titles."""
+    if not config.SEARCH_RANKER or not config.SEARCH_PYTHON:
+        return []
+    helper, python = Path(config.SEARCH_RANKER), Path(config.SEARCH_PYTHON)
+    if not helper.is_absolute() or not python.is_absolute() or helper.suffix != ".py":
+        return []
+    env = {k: v for k, v in os.environ.items() if k.upper() in {
+        "SYSTEMROOT", "WINDIR", "LOCALAPPDATA", "APPDATA", "TEMP", "TMP", "SYSTEMDRIVE"}}
+    env["OPENBLAS_NUM_THREADS"] = "1"
+    try:
+        proc = subprocess.run(
+            [str(python), "-I", "-B", str(helper)], input=json.dumps(words),
+            capture_output=True, encoding="utf-8", timeout=6, env=env,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if proc.returncode or len(proc.stdout) > 65536:
+            return []
+        names = json.loads(proc.stdout)
+        if not isinstance(names, list) or not 1 <= len(names) <= FETCH:
+            return []
+        if not all(isinstance(n, str) and 0 < len(n) <= 2048 for n in names):
+            return []
+        placeholders = ",".join("?" for _ in names)
+        sql = ("SELECT chunks.title FROM chunks JOIN sources ON sources.id=chunks.source_id "
+               f"WHERE chunks.title IN ({placeholders})")
+        args = list(names)
+        if config.SEARCH_INDEX_SOURCE:
+            sql += " AND sources.label=?"
+            args.append(config.SEARCH_INDEX_SOURCE)
+        allowed = {row[0] for row in con.execute(sql, args)}
+        log.info("search index: %d semantic titles matched", len(allowed))
+        return [name for name in names if name in allowed]
+    except (OSError, subprocess.TimeoutExpired, ValueError, sqlite3.Error) as exc:
+        log.warning("semantic ranking unavailable: %s", type(exc).__name__)
+        return []
+
+
 def places(words: list[str]) -> list[tuple[str, list[str]]]:
     """(path as the index wrote it, headings) for the words, best first."""
     words = list(dict.fromkeys(w for w in words if re.search(r"\w", w)))[:MAX_WORDS]
@@ -76,6 +116,11 @@ def places(words: list[str]) -> list[tuple[str, list[str]]]:
         return []
     try:
         titles = _ranked(con, words)
+        extra = _semantic(con, words)
+        if extra:
+            # Keep the first literal match and make room for paraphrases.
+            mixed = [t for pair in zip(titles, extra) for t in pair]
+            titles = list(dict.fromkeys(mixed + titles + extra))
     except sqlite3.Error as e:
         log.warning("search index unavailable: %s", e)
         return []

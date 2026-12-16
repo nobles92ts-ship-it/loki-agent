@@ -121,7 +121,7 @@ def sealed_flags() -> list[str]:
     """No user config, no rules, no tool-bearing feature; read-only beneath."""
     flags = ["--ignore-user-config", "--ignore-rules",
              "-c", 'approval_policy="never"', "-c", 'sandbox_mode="read-only"',
-             "-c", 'web_search="disabled"', "-c", "include_apply_patch_tool=false",
+             "-c", 'web_search="disabled"',
              "-c", 'shell_environment_policy.inherit="none"',
              "-c", "project_doc_max_bytes=0"]
     for feature in _SEALED_OFF:

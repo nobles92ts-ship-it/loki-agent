@@ -252,3 +252,44 @@ def test_in_a_thread_the_thread_reads_it_once(adapter, monkeypatch, tmp_path):
     seen = _capture_prompt(adapter, monkeypatch)
     adapter._handle(_dm_job(in_thread=True, thread="1.0"))
     assert seen["prompt"].count("회의록: 10/22 확정") == 1
+
+
+# ── links in your own message, read by the private extension ─────────────────
+class _Reader:
+    def __init__(self, out="--- 📊 시트 ---\n1: TC ID | 대분류", boom=False):
+        self.out, self.boom, self.calls = out, boom, []
+
+    def link_documents(self, text):
+        self.calls.append(text)
+        if self.boom:
+            raise RuntimeError("no node")
+        return self.out
+
+
+def test_a_link_in_your_message_is_read_into_the_context(adapter, monkeypatch):
+    reader = _Reader()
+    monkeypatch.setattr(adapter, "_private", reader)
+    seen = _capture_prompt(adapter, monkeypatch)
+    adapter._handle(_dm_job(text="이 시트 봐줘 https://docs.google.com/x", attachments=[]))
+    assert reader.calls == ["이 시트 봐줘 https://docs.google.com/x"]
+    assert "1: TC ID | 대분류" in seen["prompt"]
+
+
+def test_someone_elses_link_is_not_read(adapter, monkeypatch):
+    reader = _Reader()
+    monkeypatch.setattr(adapter, "_private", reader)
+    assert adapter._linked_documents({"kind": "guest", "user": "USOMEONE", "text": "https://docs.google.com/x"}) == ""
+    assert adapter._linked_documents({"kind": "bot", "user": "UOWNER", "text": "https://docs.google.com/x"}) == ""
+    assert reader.calls == []
+
+
+def test_a_failing_reader_does_not_stop_the_answer(adapter, monkeypatch):
+    monkeypatch.setattr(adapter, "_private", _Reader(boom=True))
+    seen = _capture_prompt(adapter, monkeypatch)
+    adapter._handle(_dm_job(text="https://docs.google.com/x", attachments=[]))
+    assert "prompt" in seen
+
+
+def test_no_extension_means_no_link_reading(adapter, monkeypatch):
+    monkeypatch.setattr(adapter, "_private", None)
+    assert adapter._linked_documents({"user": "UOWNER", "text": "https://docs.google.com/x"}) == ""

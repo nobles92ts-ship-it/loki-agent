@@ -112,6 +112,8 @@ def _isolate_provider(tmp_path, monkeypatch):
     monkeypatch.setattr(providers.config, "OWNER_MODE", "full")
     monkeypatch.setattr(providers.config, "SEARCH_INDEX", "")
     monkeypatch.setattr(providers.config, "SEARCH_INDEX_SOURCE", "")
+    monkeypatch.setattr(providers.config, "SEARCH_RANKER", "")
+    monkeypatch.setattr(providers.config, "SEARCH_PYTHON", "")
 
 
 @pytest.fixture(autouse=True)
